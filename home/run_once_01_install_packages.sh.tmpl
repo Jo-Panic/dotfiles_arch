@@ -1,0 +1,35 @@
+#!/bin/bash
+
+set -e
+
+echo "Installation des paquets de base..."
+
+# Paquets essentiels
+PACKAGES=(
+    # Terminal & shell
+    ghostty
+    zsh
+    fzf
+    eza
+
+    # Utils
+    openssh
+    git
+    lazygit
+    neovim
+    yazi
+
+    # Other apps
+    firefox
+)
+
+sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
+
+echo "Installation terminée !"
+
+# Changer le shell par défaut
+if [ "$SHELL" != "$(which zsh)" ]; then
+   echo "Changement du shell par défaut vers zsh..."
+   chsh -s $(which zsh)
+   echo "!! Vous devez vous déconnecter et reconnecter pour que le changement prenne effet."
+fi

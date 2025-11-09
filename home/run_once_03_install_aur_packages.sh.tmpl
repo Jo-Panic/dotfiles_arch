@@ -1,0 +1,15 @@
+#!/bin/bash
+
+if command -v yay &> /dev/null; then
+   echo "Installation des paquets AUR..."
+
+   AUR_PACKAGES=(
+       1password
+       1password-cli
+       # Ajout d'autres paquets
+   )
+
+   yay -S --needed --noconfirm "${AUR_PACKAGES[@]}"
+
+   echo "Paquets AUR installés !"
+fi
